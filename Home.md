@@ -8,7 +8,7 @@ ReVox hardware design and documentaton © 2023 SukkoPera. ReVox is Open Hardware
 
 ReVox User Manual © 2026 Spektro is licensed under Creative Commons Attribution–ShareAlike 4.0 International (CC BY-SA 4.0) license.
 
-Disclaimer
+**Disclaimer**
 
 THIS HARDWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. THE DESIGNER SHALL NOT BE LIABLE FOR ANY DAMAGES ARISING FROM THE USE OF THIS HARDWARE.
 
