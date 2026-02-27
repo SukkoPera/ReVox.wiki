@@ -1,4 +1,16 @@
-Welcome to the ReVox wiki!
+# ReVox
+
+For the Commodore 16, 116, and Plus/4
+
+**User Manual**
+
+ReVox hardware design and documentaton © 2023 SukkoPera. ReVox is Open Hardware. The hardware design files and technical documentation are available at https://github.com/ SukkoPera/ReVox. They may be used, modified, manufactured, and distributed in accordance with the license terms included in the repository.
+
+ReVox User Manual © 2026 Spektro is licensed under Creative Commons Attribution–ShareAlike 4.0 International (CC BY-SA 4.0) license.
+
+Disclaimer
+
+THIS HARDWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. THE DESIGNER SHALL NOT BE LIABLE FOR ANY DAMAGES ARISING FROM THE USE OF THIS HARDWARE.
 
 # 1. Introduction
 
