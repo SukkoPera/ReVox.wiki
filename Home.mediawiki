@@ -173,3 +173,16 @@ To get the Timer values for NTSC systems, use the following formula:
 
 == Appendix C. Glossary ==
 
+'''DAC'''
+
+A DAC (Digital-to-Analog Converter) is an electronic circuit that converts digital audio into an analog sound signal.
+
+
+'''DMA'''
+
+DMA (Direct Memory Access) is a hardware feature that allows peripheral devices to transfer data directly to and from system memory without continuous involvement of the CPU, thereby improving performance and reducing processor workload.
+
+
+'''PCM'''
+
+A PCM (Pulse-Code Modulation) is a method to digitally represent analog audio signals by sampling their amplitude at regular intervals and encoding the values as digital numbers. A PCM sample file can be converted back to analog audio with a DAC.
