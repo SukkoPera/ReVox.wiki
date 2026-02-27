@@ -141,7 +141,6 @@ Before calling the subroutine, the high byte (Most Significant Byte, MSB) of the
 == Appendix B. Sample Rate ==
 
 {| class="wikitable" style="margin:auto"
-|+ Caption text
 |-
 ! Timer Low (Hex) !! Timer High (Hex) !! Rate (Hz) !! Common Sample Rate (Hz)
 |-
@@ -165,9 +164,11 @@ Before calling the subroutine, the high byte (Most Significant Byte, MSB) of the
 |}
 
 You can use the following formula to find the 16-bit Timer register values for rates other than in the table:
+
 : TIMER REGISTER VALUE = 886723.5 / RATE
 
 To get the Timer values for NTSC systems, use the following formula:
+
 : TIMER REGISTER VALUE = 894886.25 / RATE
 
 == Appendix C. Glossary ==
