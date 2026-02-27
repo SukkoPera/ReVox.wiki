@@ -116,6 +116,26 @@ Before calling the subroutine, the high byte (Most Significant Byte, MSB) of the
 : Mask for unblanking the screen
 
 === 5.1.2 How It Works? ===
+
+Label: <code>PlaySample</code>
+
+PlaySample stores the sample data address’ high byte (MSB) to REVOX_AUD_MSB. The low byte (Least Significant Byte, LSB) of the address is always 0 and it is stored to REVOX_AUD_LSB.
+
+Timer 1 will be used for playing the sample at the desired rate. To initialize the timer, the supplied sample rate is stored to the timer’s LSB byte, TED_TIMER_1_LSB, and timer’s MSB, TED_TIMER_1_MSB, is set to 0.
+
+Label: <code>PlaySample.Loop</code>
+
+The playback loop starts by a delay that will determine the time delay between each sample. The delay will determine the sample playback rate. First the interrupt status register’s (TED_IRQ_STATUS) Timer 1 flag (TED_MASK_TIMER_1) is cleared. Computer will set the flag when Timer 1 interrupt occurs.
+
+Label: <code>PlaySample.Delay</code>
+
+Then we will wait by polling the TED_IRQ_STATUS register until the TED_MASK_TIMER_1 flag is set.
+
+
+Label: <code>PlaySample.Play</code>
+
+When the flag is set, we will read a sample from the sample data pointed by REVOX_AUD_LSB. If the read sample was an end-of-sample mark (REVOX_AUD_END), we will exit the subroutine (jump to PlaySample. Done). Otherwise the sample will be written to ReVox’s DAC (REVOX_DAC), the 16 bit sample data pointer (REVOX_AUD_LSB-REVOX_AUD_MSB) will be advanced by one, and we will jump at the beginning of the playback loop (PlaySample.Loop).
+
 === 5.1.3 PlaySample Listing ===
 === 5.1.4 How to Use PlaySample? ===
 
