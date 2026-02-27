@@ -228,7 +228,7 @@ PlaySample
     sta REVOX_AUD_LSB            ; |
 
     ; Set sample rate
-    stx TED_TIMER_1_LSB
+    stx TED_TIMER_1_LSB          ; LSB
     lda #$00                     ; MSB is always 0
     sta TED_TIMER_1_MSB          ; |
 
