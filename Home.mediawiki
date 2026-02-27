@@ -126,6 +126,17 @@ Before calling the subroutine, the high byte (Most Significant Byte, MSB) of the
 : '''Possible Cause 3:''' Faulty playback routine. Optimize your playback routine’s timing. If necessary, reduce sample rate.
 
 = Appendices =
+
 == Appendix A. ReVox Memory Map ==
+
+{| class="wikitable" style="margin:auto"
+|-
+! Label !! Hex Addr. !! Decimal Loc. !! Description
+|-
+| REVOX_DAC || FD5E || 64862 !! ReVox output, write-only
+|-
+| REVOX_ALT_DAC || FE9E || 65182 !! ReVox output, write-only
+|}
+
 == Appendix B. Sample Rate ==
 == Appendix C. Glossary ==
