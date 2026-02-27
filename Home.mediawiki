@@ -172,3 +172,4 @@ To get the Timer values for NTSC systems, use the following formula:
 : TIMER REGISTER VALUE = 894886.25 / RATE
 
 == Appendix C. Glossary ==
+
