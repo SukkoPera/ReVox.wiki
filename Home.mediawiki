@@ -152,15 +152,15 @@ Before calling the subroutine, the high byte (Most Significant Byte, MSB) of the
 |-
 | 6F || 00 || 7988.5 || 8 000
 |-
-| 50 || 00 || 11084.05 || 11 025
+| 50 || 00 || 11 084.05 || 11 025
 |-
-| 37 || 00 || 16122.25 || 16 000
+| 37 || 00 || 16 122.25 || 16 000
 |-
-| 2C || 00 || 20152.81 || 20 000
+| 2C || 00 || 20 152.81 || 20 000
 |-
-| 28 || 00 || 22168.09 || 22 050
+| 28 || 00 || 22 168.09 || 22 050
 |-
-| 14 || 00 || 44336.18 || 44 100
+| 14 || 00 || 44 336.18 || 44 100
 |}
 
 You can use the following formula to find the 16-bit Timer register values for rates other than in the table:
