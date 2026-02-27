@@ -9,6 +9,12 @@ ReVox is compatible with the Commodore 16, Commodore 116, and Commodore Plus/4 c
 The device is powered via the memory expansion port, eliminating the need for an external power source, and it supports plug-and-play functionality for easy installation. ReVox is an excellent choice for users seeking to upgrade their audio experience with high-quality, versatile, and user-friendly sound card solutions.
 
 # 2. System Requirements
+
+* Commodore 16, 116, or Plus/4 computer
+* 16 kB of RAM
+* Available memory expansion port
+* Amplified speakers, headphones, or recording equipment
+
 # 3. Hardware Overview
 # 4. Setting Up
 # 5. Programming ReVox
