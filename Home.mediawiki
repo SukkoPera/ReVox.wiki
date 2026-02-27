@@ -141,20 +141,26 @@ When the flag is set, we will read a sample from the sample data pointed by REVO
 ```
 ; ReVox output (DAC)
 REVOX_DAC = $fd5e
+
 ; Temporary sample data address: $03-$04
 REVOX_AUD_LSB = $03
 REVOX_AUD_MSB = $04
+
 ; Audio control command: end-of-sample
 REVOX_AUD_END = $ff
+
 ; Masks for blanking and unblanking the screen
 TED_MASK_SCREEN_MODE_BLANK = %11101111
 TED_MASK_SCREEN_MODE_UNBLANK = %00010000
+
 ; Timer 1 mask
 TED_MASK_TIMER_1 = %00001000
-TED_SCREEN_MODE = $ff00 + 6 TED_TIMER_1_LSB = $ff00 + 0 TED_TIMER_1_MSB = $ff00 + 1 TED_IRQ_STATUS = $ff00 + 9 ; Screen mode register
-; Timer 1 register (LSB)
-; Timer 1 register (MSB)
-; Interrupt status register
+
+TED_SCREEN_MODE = $ff00 + 6 ; Screen mode register
+TED_TIMER_1_LSB = $ff00 + 0 ; Timer 1 register (LSB)
+TED_TIMER_1_MSB = $ff00 + 1 ; Timer 1 register (MSB)
+TED_IRQ_STATUS = $ff00 + 9 ; Interrupt status register
+
 ;***** PlaySample *************************************************************
 ;
 ; NAME
@@ -213,31 +219,45 @@ TED_SCREEN_MODE = $ff00 + 6 TED_TIMER_1_LSB = $ff00 + 0 TED_TIMER_1_MSB = $ff00 
 ;
 ;******************************************************************************
 PlaySample
-; .Y must be 0
-ldy #$00
-; Set sample data address
-sta REVOX_AUD_MSB ; MSB lda #$00 ; LSB is always 0
-sta REVOX_AUD_LSB ; |
-; Set sample rate
-stx TED_TIMER_1_LSB lda #$00 sta TED_TIMER_1_MSB
-; MSB is always 0
-PlaySample.Loop
-; Clear Timer 1 flag
-lda #TED_MASK_TIMER_1
-sta TED_IRQ_STATUS
-PlaySample.Delay
-; Wait for Timer 1 interrupt
-lda TED_IRQ_STATUS
-and #TED_MASK_TIMER_1 beq PlaySample.Delay
-PlaySample.Play
-; Play sample
-lda (REVOX_AUD_LSB), y cmp #REVOX_AUD_END beq PlaySample.Done sta REVOX_DAC ; Get sample ; End of sample data?
-; Yes, exit
-; Write sample to DAC
-; Update sample index
-inc REVOX_AUD_LSB inc REVOX_AUD_MSB ; Low byte bne PlaySample.Loop
-; High byte bne PlaySample.Loop
-PlaySample.Done
+    ; .Y must be 0
+    ldy #$00
+
+    ; Set sample data address
+    sta REVOX_AUD_MSB    ; MSB
+    lda #$00             ; LSB is always 0
+    sta REVOX_AUD_LSB    ; |
+
+    ; Set sample rate
+    stx TED_TIMER_1_LSB
+    lda #$00             ; MSB is always 0
+    sta TED_TIMER_1_MSB
+
+    PlaySample.Loop
+        ; Clear Timer 1 flag
+        lda #TED_MASK_TIMER_1
+        sta TED_IRQ_STATUS
+
+    PlaySample.Delay
+        ; Wait for Timer 1 interrupt
+        lda TED_IRQ_STATUS
+        and #TED_MASK_TIMER_1
+        beq PlaySample.Delay
+
+    PlaySample.Play
+        ; Play sample
+        lda (REVOX_AUD_LSB), y    ; Get sample
+        ; End of sample data?
+        cmp #REVOX_AUD_END
+        beq PlaySample.Done       ; Yes, exit
+        sta REVOX_DAC             ; Write sample to DAC
+
+        ; Update sample index
+        inc REVOX_AUD_LSB         ; Low byte
+        bne PlaySample.Loop
+        inc REVOX_AUD_MSB         ; High byte
+        bne PlaySample.Loop
+
+    PlaySample.Done
 rts
 ```
 
