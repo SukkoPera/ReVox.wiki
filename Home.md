@@ -46,8 +46,31 @@ following procedure:
 Below is a listing of the PlaySample subroutine, which demonstrates how to play an audio sample stored in RAM using ReVox.
 
 ## 5.1 Sample Playback Routine
+
+PlaySample is a subroutine that plays an 8 bit unsigned PCM sample with the supplied sample rate. The subroutine accepts two parameters: pointer to sample data and sample rate.
+
+Sample data must be located at the start of memory page, and it can contain only the sample values between 0-254. Value 255 is an end-of-sample mark, that tells to PlaySample where the sample data ends.
+
+Before calling the subroutine, the high byte (Most Significant Byte, MSB) of the sample data address must be supplied in .A (accumulator) and sample rate in .X (X register).
+
+### 5.1.1 Defines
+### 5.1.2 How It Works?
+### 5.1.3 PlaySample Listing
+### 5.1.4 How to Use PlaySample?
+
+
 # 6. Limitations
+
+* Monophonic sound, one audio channel
+* No audio buffering
+* No DMA support
+
 # 7. Safety and Handling
+
+* Always power off before connecting or disconnecting the device
+* Avoid excessive force when inserting into the memory expansion port
+* Keep the device away from moisture and static electricity
+
 # 8. Technical Summary
 # 9. Troubleshooting
 # Appendices
