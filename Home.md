@@ -26,6 +26,25 @@ The device is powered via the memory expansion port, eliminating the need for an
 **Warning:** Do not insert or remove ReVox while the computer is powered on.
 
 # 5. Programming ReVox
+
+ReVox provides a single-channel 8-bit digital-to-analog converter (DAC) intended for straightforward, CPU-driven audio playback. Software must explicitly implement support for ReVox, as no automatic audio handling is provided by the hardware.
+
+Audio samples are played by writing sample data to the ReVox output register with precise timing. ReVox does not include a sample buffer or DMA support; therefore, all sample playback is performed directly by the CPU. As a result, the achievable playback rate depends entirely on the available system resources. In practice, typical playback rates range approximately from 6 kHz to 20 kHz.
+
+Sound quality is influenced not only by the selected playback rate, but also by how accurately writes to the ReVox register are timed. To achieve the best possible audio quality, screen updates and other CPU-interrupting activities should be disabled during playback. Precise timing is typically implemented using a hardware timer.
+
+ReVox features two registers, both of which are connected to the same DAC. The device supports unsigned 8-bit PCM sample data. Values written to the registers must be 8-bit unsigned integers in the range 0–255. The registers are write-only; the DAC state cannot be read back from the hardware.
+
+A sound sample stored in RAM can be played back using the
+following procedure:
+
+1. Load a pointer to the sample data in RAM.
+2. Repeatedly write sample bytes to a ReVox register.
+3. Maintain a constant delay between writes to control the playback rate.
+4. Stop playback when the end of the sample is reached.
+
+Below is a listing of the PlaySample subroutine, which demonstrates how to play an audio sample stored in RAM using ReVox.
+
 ## 5.1 Sample Playback Routine
 # 6. Limitations
 # 7. Safety and Handling
