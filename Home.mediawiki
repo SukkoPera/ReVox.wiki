@@ -164,58 +164,58 @@ TED_IRQ_STATUS = $ff00 + 9 ; Interrupt status register
 ;***** PlaySample *************************************************************
 ;
 ; NAME
-; PlaySample -- Play 8-bit sound sample
+;     PlaySample -- Play 8-bit sound sample
 ;
 ; USAGE
-; .A = <pointer to sample data: MSB>
-; .X = <sample rate>
-; jsr PlaySample
+;     .A = <pointer to sample data: MSB>
+;     .X = <sample rate>
+;     jsr PlaySample
 ;
 ; AFFECTED REGISTERS
-; .A, .Y
+;     .A, .Y
 ;
 ; FUNCTION
-; PlaySample plays 8-bit PCM sound samples. The high byte of
-; the sample data address must be loaded to .A and playback rate to .X
-; before calling PlaySample.
+;     PlaySample plays 8-bit PCM sound samples. The high byte of
+;     the sample data address must be loaded to .A and playback rate to .X
+;     before calling PlaySample.
 ;
-; First byte of the sample data must start at the beginning of a memory
-; page. The data can be of any length and contain values $00-$fe. Value
-; $ff marks the end of the sample.
+;     First byte of the sample data must start at the beginning of a memory
+;     page. The data can be of any length and contain values $00-$fe. Value
+;     $ff marks the end of the sample.
 ;
-; PlaySample uses Timer 1 for the playback.
+;     PlaySample uses Timer 1 for the playback.
 ;
 ; INPUTS
-; .A - Pointer to sample data (MSB)
-; .X - Sample rate: 0-255
+;     .A - Pointer to sample data (MSB)
+;     .X - Sample rate: 0-255
 ;
 ; RESULT
-; .Y - Always 0
+;     .Y - Always 0
 ;
 ; EXAMPLE
-; Play a 16 kHz sound sample stored at memory address $2000:
-; ; Disable interrupts and blank the screen
-; sei
-; lda TED_SCREEN_MODE
-; and #TED_MASK_SCREEN_MODE_BLANK
-; sta TED_SCREEN_MODE
+;     Play a 16 kHz sound sample stored at memory address $2000:
+;         ; Disable interrupts and blank the screen
+;         sei
+;         lda TED_SCREEN_MODE
+;         and #TED_MASK_SCREEN_MODE_BLANK
+;         sta TED_SCREEN_MODE
 ;
-; lda #$20 ; Pointer to sample data (MSB)
-; ldx #$37 ; Sample playback rate
-; jsr PlaySample
+;         lda #$20        ; Pointer to sample data (MSB)
+;         ldx #$37        ; Sample playback rate
+;         jsr PlaySample
 ;
-; ; Unblank the screen and enable interrupts
-; lda TED_SCREEN_MODE
-; ora #TED_SCREEN_MODE_UNBLANK
-; sta TED_SCREEN_MODE ; cli
-; rts
+;         ; Unblank the screen and enable interrupts
+;         lda TED_SCREEN_MODE
+;         ora #TED_SCREEN_MODE_UNBLANK
+;         sta TED_SCREEN_MODE ; cli
+;         rts
 ;
 ; NOTES
-; * You need to disable interrupts and blank the screen before calling
-; the PlaySample to get the best possible sound quality.
+;     * You need to disable interrupts and blank the screen before calling
+;       the PlaySample to get the best possible sound quality.
 ;
 ; BUGS
-; -
+;     -
 ;
 ;******************************************************************************
 PlaySample
@@ -223,13 +223,13 @@ PlaySample
     ldy #$00
 
     ; Set sample data address
-    sta REVOX_AUD_MSB    ; MSB
-    lda #$00             ; LSB is always 0
-    sta REVOX_AUD_LSB    ; |
+    sta REVOX_AUD_MSB            ; MSB
+    lda #$00                     ; LSB is always 0
+    sta REVOX_AUD_LSB            ; |
 
     ; Set sample rate
     stx TED_TIMER_1_LSB
-    lda #$00             ; MSB is always 0
+    lda #$00                     ; MSB is always 0
     sta TED_TIMER_1_MSB
 
     PlaySample.Loop
@@ -245,16 +245,16 @@ PlaySample
 
     PlaySample.Play
         ; Play sample
-        lda (REVOX_AUD_LSB), y    ; Get sample
+        lda (REVOX_AUD_LSB), y   ; Get sample
         ; End of sample data?
         cmp #REVOX_AUD_END
-        beq PlaySample.Done       ; Yes, exit
-        sta REVOX_DAC             ; Write sample to DAC
+        beq PlaySample.Done      ; Yes, exit
+        sta REVOX_DAC            ; Write sample to DAC
 
         ; Update sample index
-        inc REVOX_AUD_LSB         ; Low byte
+        inc REVOX_AUD_LSB        ; Low byte
         bne PlaySample.Loop
-        inc REVOX_AUD_MSB         ; High byte
+        inc REVOX_AUD_MSB        ; High byte
         bne PlaySample.Loop
 
     PlaySample.Done
