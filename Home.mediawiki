@@ -84,6 +84,26 @@ Before calling the subroutine, the high byte (Most Significant Byte, MSB) of the
 * Keep the device away from moisture and static electricity
 
 # 8. Technical Summary
+
+{| class="wikitable"
+|-
+! Feature !! Specification
+|-
+| Audio Resolution || 8-bit PCM
+|-
+| Sample Rate || Typically 6 kHz to 20 kHz
+|-
+| Channels || Mono
+|-
+| Mixing || Mixed with TED audio
+|-
+| Interface || Memory Expansion Port
+|-
+| Outputs || Computer Audio/Video connector<br>3.5 mm mono female on ReVox
+|-
+| Power || Supplied by memory expansion port
+|}
+
 # 9. Troubleshooting
 # Appendices
 ## Appendix A. ReVox Memory Map
