@@ -16,7 +16,15 @@ The device is powered via the memory expansion port, eliminating the need for an
 * Amplified speakers, headphones, or recording equipment
 
 # 3. Hardware Overview
+
 # 4. Setting Up
+
+1. Turn off your computer before inserting or removing the ReVox cartridge.
+2. Insert the ReVox cartridge carefully and firmly, with the label side up, into the memory expansion port on the back of your computer.
+3. Turn the computer on. The BASIC start screen should appear. If the screen remains blank, turn the computer off and on again. If the screen is still blank, turn the computer off and remove the ReVox cartridge. Carefully reinsert the cartridge and try again.
+
+**Warning:** Do not insert or remove ReVox while the computer is powered on.
+
 # 5. Programming ReVox
 ## 5.1 Sample Playback Routine
 # 6. Limitations
