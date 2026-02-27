@@ -105,6 +105,26 @@ Before calling the subroutine, the high byte (Most Significant Byte, MSB) of the
 |}
 
 = 9. Troubleshooting =
+
+'''Problem:''' No sound
+: '''Possible Cause 1:''' Improper connections of the audio accessories. Verify that the Audio/Video cable is properly connected to a monitor that has built-in speakers or to an external mixer/amplifier.
+
+: '''Possible Cause 2:''' The running demo, game, or multimedia application is not properly configured to use ReVox as its audio output device.
+
+: '''Possible Cause 3:''' Demo, game, or multimedia application does not support ReVox. Ensure that the demo, game, or multimedia application supports ReVox output.
+
+
+'''Problem:''' Low sound output
+: '''Possible Cause 1:''' ReVox’s amplifier is set too low. Start sound playback and turn ReVox’s Gain potentiometer until you hear the sound.
+
+
+'''Problem: Distorted audio'''
+: '''Possible Cause 1:''' ReVox’s amplifier is set too loud. Start sound playback and turn ReVox’s Gain potentiometer down until you hear a clean sound.
+
+: '''Possible Cause 2:''' Poor cables or connections can lead to signal loss and distortion. Check the cabling.
+
+: '''Possible Cause 3:''' Faulty playback routine. Optimize your playback routine’s timing. If necessary, reduce sample rate.
+
 = Appendices =
 == Appendix A. ReVox Memory Map ==
 == Appendix B. Sample Rate ==
