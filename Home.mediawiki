@@ -66,6 +66,55 @@ Sample data must be located at the start of memory page, and it can contain only
 Before calling the subroutine, the high byte (Most Significant Byte, MSB) of the sample data address must be supplied in .A (accumulator) and sample rate in .X (X register).
 
 === 5.1.1 Defines ===
+
+<code>PlaySample</code>
+: Label: start of PlaySample
+
+<code>PlaySample.Loop</code>
+: Label: start of playback loop
+
+<code>PlaySample.Delay</code>
+: Label: start of time delay
+
+<code>PlaySample.Play</code>
+: Label: start of play sample
+
+<code>PlaySample.Done</code>
+: Label: end of PlaySample
+
+<code>REVOX_DAC</code>
+: ReVox output (DAC)
+
+<code>REVOX_AUD_LSB</code>
+: Temporary sample data address, low byte (LSB)
+
+<code>REVOX_AUD_MSB</code>
+: Temporary sample data address, high byte (MSB)
+
+<code>REVOX_AUD_END</code>
+: Audio control command: end-of-sample
+
+<code>TED_MASK_TIMER_1</code>
+: Timer 1 mask
+
+<code>TED_TIMER_1_LSB</code>
+: Timer 1 register, low byte (LSB)
+
+<code>TED_TIMER_1_MSB</code>
+: Timer 1 register, high byte (MSB)
+
+<code>TED_IRQ_STATUS</code>
+: Interrupt status register
+
+<code>TED_SCREEN_MODE</code>
+: Screen mode register
+
+<code>TED_MASK_SCREEN_MODE_BLANK</code>
+: Mask for blanking the screen
+
+<code>TED_MASK_SCREEN_MODE_UNBLANK</code>
+: Mask for unblanking the screen
+
 === 5.1.2 How It Works? ===
 === 5.1.3 PlaySample Listing ===
 === 5.1.4 How to Use PlaySample? ===
