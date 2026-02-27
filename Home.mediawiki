@@ -133,10 +133,41 @@ Before calling the subroutine, the high byte (Most Significant Byte, MSB) of the
 |-
 ! Label !! Hex Addr. !! Decimal Loc. !! Description
 |-
-| REVOX_DAC || FD5E || 64862 !! ReVox output, write-only
+| REVOX_DAC || FD5E || 64862 || ReVox output, write-only
 |-
-| REVOX_ALT_DAC || FE9E || 65182 !! ReVox output, write-only
+| REVOX_ALT_DAC || FE9E || 65182 || ReVox output, write-only
 |}
 
 == Appendix B. Sample Rate ==
+
+{| class="wikitable" style="margin:auto"
+|+ Caption text
+|-
+! Timer Low (Hex) !! Timer High (Hex) !! Rate (Hz) !! Common Sample Rate (Hz)
+|-
+| BB || 01 || 2001.64  || 2 000
+|-
+| DE || 00 || 3994.25 || 4 000
+|-
+| 94 || 00 || 5991.38 || 6 000
+|-
+| 6F || 00 || 7988.5 || 8 000
+|-
+| 50 || 00 || 11084.05 || 11 025
+|-
+| 37 || 00 || 16122.25 || 16 000
+|-
+| 2C || 00 || 20152.81 || 20 000
+|-
+| 28 || 00 || 22168.09 || 22 050
+|-
+| 14 || 00 || 44336.18 || 44 100
+|}
+
+You can use the following formula to find the 16-bit Timer register values for rates other than in the table:
+: TIMER REGISTER VALUE = 886723.5 / RATE
+
+To get the Timer values for NTSC systems, use the following formula:
+: TIMER REGISTER VALUE = 894886.25 / RATE
+
 == Appendix C. Glossary ==
