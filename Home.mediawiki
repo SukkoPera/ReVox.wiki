@@ -138,7 +138,7 @@ When the flag is set, we will read a sample from the sample data pointed by REVO
 
 === 5.1.3 PlaySample Listing ===
 
-<code>
+```
 ; ReVox output (DAC)
 REVOX_DAC = $fd5e
 ; Temporary sample data address: $03-$04
@@ -239,7 +239,7 @@ inc REVOX_AUD_LSB inc REVOX_AUD_MSB ; Low byte bne PlaySample.Loop
 ; High byte bne PlaySample.Loop
 PlaySample.Done
 rts
-</code>
+```
 
 === 5.1.4 How to Use PlaySample? ===
 
@@ -247,7 +247,7 @@ To play a sample with the best possible sound quality, you need to disable inter
 
 The following program will play a 16 kHz sound sample that is stored at memory address $2000 using the PlaySample subroutine.
 
-<code>
+```
 ; Disable interrupts and blank the screen
 sei
 lda TED_SCREEN_MODE
@@ -261,7 +261,7 @@ lda TED_SCREEN_MODE
 ora #TED_SCREEN_MODE_UNBLANK
 sta TED_SCREEN_MODE cli
 rts
-</code>
+```
 
 See Appendix B. Sample Rate for sample rates other than 16 kHz.
 
