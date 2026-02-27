@@ -207,7 +207,8 @@ TED_IRQ_STATUS = $ff00 + 9       ; Interrupt status register
 ;         ; Unblank the screen and enable interrupts
 ;         lda TED_SCREEN_MODE
 ;         ora #TED_SCREEN_MODE_UNBLANK
-;         sta TED_SCREEN_MODE ; cli
+;         sta TED_SCREEN_MODE
+;         cli
 ;         rts
 ;
 ; NOTES
